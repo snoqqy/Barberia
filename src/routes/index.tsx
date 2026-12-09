@@ -1,12 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Suspense } from "react";
-import { CalendarCheck, MapPin, MessageCircle, Scissors, Sparkles } from "lucide-react";
+import { Clock, MapPin, MessageCircle, Scissors, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Comments, DailyBooking } from "@/components/Community";
-import { shopQuery } from "@/lib/shop.queries";
 import { ReelCard } from "@/components/ReelCard";
 import { HeroVideo } from "@/components/HeroVideo";
-import { ADDRESS, INSTAGRAM_URL, MAPS_URL, WHATSAPP_PHONE_DISPLAY, whatsappLink } from "@/lib/business";
+import { ADDRESS, HOURS, PROMOS, INSTAGRAM_URL, MAPS_URL, REVIEWS_URL, SERVICES, WHATSAPP_PHONE_DISPLAY, whatsappLink } from "@/lib/business";
 import logo from "@/assets/logo.jpg.asset.json";
 import v1 from "@/assets/DgsD6acy4MS.mobile.mp4.asset.json";
 import p1 from "@/assets/DgsD6acy4MS.jpg.asset.json";
@@ -37,14 +34,13 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Mega John Barber Shop — Barbearia em Foz do Iguaçu" },
-      { name: "description", content: "Barbearia na Vila Portes, Foz do Iguaçu, com vídeos, comentários, mapa e agenda beta com Marcos." },
+      { name: "description", content: "Barbearia na Vila Portes, Foz do Iguaçu, com cortes, barba, horários, preços e agendamento pelo WhatsApp." },
       { property: "og:title", content: "Mega John Barber Shop — Barbearia em Foz do Iguaçu" },
       { property: "og:description", content: "Seu visual, nossa prioridade. Reserve seu horário pelo WhatsApp." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(shopQuery),
   component: Index,
 });
 
@@ -74,8 +70,9 @@ function Index() {
           </a>
           <nav className="flex items-center gap-6 text-sm">
             <a href="#videos" className="hidden text-muted-foreground hover:text-foreground sm:inline">Vídeos</a>
-            <a href="#comentarios" className="hidden text-muted-foreground hover:text-foreground md:inline">Comentários</a>
-            <a href="#agenda" className="hidden text-muted-foreground hover:text-foreground md:inline">Agenda</a>
+            <a href="#promos" className="hidden text-muted-foreground hover:text-foreground md:inline">Promoções</a>
+            <a href="#precos" className="hidden text-muted-foreground hover:text-foreground md:inline">Preços</a>
+            <a href="#horarios" className="hidden text-muted-foreground hover:text-foreground md:inline">Horários</a>
             <a href="#contato" className="hidden text-muted-foreground hover:text-foreground sm:inline">Contato</a>
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="rounded-sm border border-primary px-4 py-2 font-medium text-primary hover:bg-primary hover:text-primary-foreground">
               Reservar
@@ -97,7 +94,7 @@ function Index() {
             Excelência em cuidados masculinos. Seu visual, nossa prioridade.
           </p>
           <BookButton className="mt-10" />
-          <Button asChild variant="link" className="mt-3"><a href="#agenda"><CalendarCheck />Ver agenda de hoje</a></Button>
+          <Button asChild variant="link" className="mt-3"><a href="#precos"><Scissors />Ver serviços e preços</a></Button>
         </div>
       </section>
 
@@ -106,7 +103,7 @@ function Index() {
           {[
             [Scissors, "Corte masculino", "Atendimento com atenção ao estilo e à referência que você trouxer."],
             [Sparkles, "Barba", "Desenho, alinhamento e acabamento para completar o visual."],
-            [CalendarCheck, "Agendamento", "Reserve com Marcos pela agenda beta ou pelo WhatsApp."],
+            [Clock, "Agendamento", "Chame no WhatsApp e reserve seu horário em poucos minutos."],
             [MapPin, "Vila Portes", "Localização fácil de encontrar em Foz do Iguaçu."],
           ].map(([Icon, title, text]) => {
             const I = Icon as typeof Scissors;
@@ -129,9 +126,58 @@ function Index() {
         </a>
       </section>
 
-      <Suspense fallback={<div className="py-20 text-center text-muted-foreground">Carregando comentários e agenda…</div>}>
-        <Comments />
-      </Suspense>
+      <section id="promos" className="mx-auto max-w-6xl px-5 py-24">
+        <p className="text-sm uppercase tracking-[0.4em] text-primary">Promoções</p>
+        <h2 className="mt-3 font-display text-5xl tracking-wide md:text-6xl">Vale a pena voltar</h2>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {PROMOS.map((p) => (
+            <a key={p.title} href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex flex-col border border-primary/40 bg-card p-7 transition-colors hover:border-primary">
+              <Sparkles className="text-primary" />
+              <h3 className="mt-5 font-display text-3xl tracking-wide">{p.title}</h3>
+              <p className="mt-2 flex-1 text-muted-foreground">{p.detail}</p>
+              <p className="mt-6"><span className="mr-2 text-sm text-muted-foreground line-through">{p.old}</span><span className="font-display text-4xl text-primary">{p.price}</span></p>
+            </a>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-muted-foreground">Promoções sujeitas a horário disponível. Agende pelo WhatsApp.</p>
+      </section>
+
+      <section id="precos" className="border-t border-border bg-card">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <p className="text-sm uppercase tracking-[0.4em] text-primary">Serviços</p>
+            <h2 className="mt-3 font-display text-5xl tracking-wide md:text-6xl">Preços</h2>
+            <ul className="mt-10 divide-y divide-border border-y border-border">
+              {SERVICES.map((s) => (
+                <li key={s.name} className="flex items-baseline justify-between gap-6 py-5">
+                  <div><p className="font-display text-2xl tracking-wide">{s.name}</p><p className="text-sm text-muted-foreground">{s.detail}</p></div>
+                  <p className="shrink-0 font-display text-3xl text-primary">{s.price}</p>
+                </li>
+              ))}
+            </ul>
+            <BookButton className="mt-10" />
+          </div>
+          <div id="horarios">
+            <p className="text-sm uppercase tracking-[0.4em] text-primary">Atendimento</p>
+            <h2 className="mt-3 font-display text-5xl tracking-wide md:text-6xl">Horários</h2>
+            <dl className="mt-10 divide-y divide-border border-y border-border">
+              {HOURS.map((h) => (
+                <div key={h.days} className="flex items-baseline justify-between gap-6 py-5">
+                  <dt className="font-display text-2xl tracking-wide">{h.days}</dt>
+                  <dd className={h.closed ? "text-muted-foreground" : "text-lg"}>{h.time}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-sm text-muted-foreground">Pausa para almoço das 12h às 13h.</p>
+            <div className="mt-12 border border-border p-7">
+              <Star className="text-primary" />
+              <h3 className="mt-4 font-display text-3xl">O que dizem nossos clientes</h3>
+              <p className="mt-2 text-muted-foreground">Veja as avaliações de quem já passou pela Mega John.</p>
+              <Button asChild variant="outline" className="mt-6 h-12 w-fit"><a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer"><Star />Ver avaliações no Google</a></Button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="contato" className="border-t border-border bg-background">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-[0.8fr_1.2fr]">
@@ -151,8 +197,6 @@ function Index() {
           </div>
         </div>
       </section>
-
-      <Suspense fallback={<p className="py-12 text-center">Carregando agenda…</p>}><DailyBooking /></Suspense>
 
       <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
         © Mega John Barber Shop · Foz do Iguaçu
