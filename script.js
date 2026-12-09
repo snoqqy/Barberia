@@ -38,3 +38,20 @@ document.querySelectorAll(".reel").forEach((reel) => {
 // Vídeo de fundo: tenta tocar de novo se o celular bloquear o autoplay.
 const hero = document.querySelector(".hero-video");
 if (hero) document.addEventListener("pointerdown", () => hero.play().catch(() => {}), { once: true });
+
+// Intro: mostra o vídeo com o logo e depois abre a página.
+const intro = document.getElementById("intro");
+if (intro) {
+  let done = false;
+  const close = () => {
+    if (done) return;
+    done = true;
+    intro.classList.add("out");
+    document.body.classList.remove("intro-on");
+    if (hero) hero.play().catch(() => {});
+    setTimeout(() => intro.remove(), 1100);
+  };
+  setTimeout(close, 4200);
+  intro.querySelector(".intro-skip").addEventListener("click", close);
+  intro.querySelector("video").addEventListener("ended", close);
+}

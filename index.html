@@ -13,7 +13,20 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="intro-on">
+
+  <!-- ===== Intro animada (some sozinha) ===== -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <video class="intro-video" src="videos/intro.mp4" poster="videos/intro.jpg" autoplay muted playsinline preload="auto"></video>
+    <div class="intro-shade"></div>
+    <div class="intro-content">
+      <span class="logo intro-logo"><img src="img/logo.jpg" alt=""><b>MJ</b></span>
+      <span class="intro-line"></span>
+      <p class="intro-tag">Barber Shop · Foz do Iguaçu</p>
+    </div>
+    <button class="intro-skip" type="button">Pular ›</button>
+  </div>
+
 
   <!-- ===== Cabeçalho ===== -->
   <header class="topbar">
@@ -34,7 +47,7 @@
 
   <!-- ===== Início ===== -->
   <section id="inicio" class="hero">
-    <video class="hero-video" src="videos/hero.mp4" poster="videos/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video class="hero-video" src="videos/hero.mp4" poster="videos/DehXs7pRn1p.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="hero-shade"></div>
     <div class="wrap hero-inner">
       <span class="logo logo-hero"><img src="img/logo.jpg" alt="Logo Mega John Barber Shop" onerror="this.remove()"><b>MJ</b></span>
