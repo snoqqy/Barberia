@@ -55,8 +55,25 @@ img { display: block; max-width: 100%; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .brand-name { font-family: var(--display); font-size: 1.6rem; letter-spacing: .06em; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: 24px; font-size: .9rem; }
-.nav > a:not(.btn-outline) { color: var(--muted); }
-.nav > a:not(.btn-outline):hover { color: var(--text); }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+.menu-btn { display: none; width: 42px; height: 42px; background: none; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.menu-btn span { width: 18px; height: 2px; background: var(--text); transition: .25s; }
+.menu-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+.menu-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 899px) {
+  .nav { gap: 10px; }
+  .menu-btn { display: flex; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0;
+    background: rgba(18, 15, 12, .97); border-bottom: 1px solid var(--border);
+    max-height: 0; overflow: hidden; transition: max-height .35s ease;
+  }
+  .menu-open .nav-links { max-height: 400px; }
+  .nav-links a { padding: 16px 20px; border-top: 1px solid var(--border); font-family: var(--display); font-size: 1.5rem; letter-spacing: .05em; color: var(--text); }
+}
 
 /* ===== Início ===== */
 .hero { position: relative; overflow: hidden; background: #000; min-height: calc(100svh - 69px); display: flex; }
@@ -163,9 +180,7 @@ h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3.2rem, 11v
 .wa-float:hover { transform: scale(1.1); }
 
 /* ===== Celular ===== */
-@media (max-width: 899px) { .hide-md { display: none; } }
 @media (max-width: 639px) {
-  .hide-sm { display: none; }
   .section { padding: 64px 0; }
 }
 

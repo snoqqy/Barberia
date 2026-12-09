@@ -55,3 +55,17 @@ if (intro) {
   intro.querySelector(".intro-skip").addEventListener("click", close);
   intro.querySelector("video").addEventListener("ended", close);
 }
+
+// Menu do celular
+const header = document.querySelector(".topbar");
+const menuBtn = document.querySelector(".menu-btn");
+menuBtn.addEventListener("click", () => {
+  const open = header.classList.toggle("menu-open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+document.querySelectorAll(".nav-links a").forEach((a) =>
+  a.addEventListener("click", () => {
+    header.classList.remove("menu-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  })
+);
