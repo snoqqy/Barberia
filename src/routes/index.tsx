@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ReelCard } from "@/components/ReelCard";
 import { HeroVideo } from "@/components/HeroVideo";
 import { ADDRESS, HOURS, PROMOS, INSTAGRAM_URL, MAPS_URL, REVIEWS_URL, SERVICES, WHATSAPP_PHONE_DISPLAY, whatsappLink } from "@/lib/business";
+import { media } from "@/lib/media";
 import logo from "@/assets/logo.jpg.asset.json";
 import v1 from "@/assets/DgsD6acy4MS.mobile.mp4.asset.json";
 import p1 from "@/assets/DgsD6acy4MS.jpg.asset.json";
@@ -65,7 +66,7 @@ function Index() {
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3">
           <a href="#inicio" className="flex min-w-0 items-center gap-3">
-            <img src={logo.url} alt="Logo Mega John Barber Shop" width={44} height={44} className="h-11 w-11 shrink-0 rounded-full border border-primary" />
+            <img src={media(logo)} alt="Logo Mega John Barber Shop" width={44} height={44} className="h-11 w-11 shrink-0 rounded-full border border-primary" />
             <span className="truncate font-display text-2xl tracking-wider">Mega John</span>
           </a>
           <nav className="flex items-center gap-6 text-sm">
@@ -82,10 +83,10 @@ function Index() {
       </header>
 
       <section id="inicio" className="relative overflow-hidden">
-        <HeroVideo src={v5.url} poster={p5.url} />
+        <HeroVideo src={media(v5)} poster={media(p5)} />
         <div className="absolute inset-0 bg-linear-to-b from-background/40 via-background/70 to-background" />
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-5 py-16 text-center md:py-20">
-          <img src={logo.url} alt="" width={120} height={120} className="h-28 w-28 rounded-full border-2 border-primary" />
+          <img src={media(logo)} alt="" width={120} height={120} className="h-28 w-28 rounded-full border-2 border-primary" />
           <p className="mt-8 text-sm uppercase tracking-[0.4em] text-primary">Barbearia · Foz do Iguaçu</p>
           <h1 className="mt-4 font-display text-6xl leading-none tracking-wide md:text-8xl">
             Mega John <span className="text-primary">Barber Shop</span>
@@ -118,7 +119,7 @@ function Index() {
         <p className="mt-3 text-muted-foreground">Cortes, transformações e o dia a dia da Mega John.</p>
         <div className="mt-12 flex flex-col gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
           {reels.map((r) => (
-            <div key={r.v.url} className="mx-auto w-full max-w-[360px] sm:max-w-none"><ReelCard src={r.v.url} poster={r.p.url} caption={r.caption} date={r.date} /></div>
+            <div key={media(r.v)} className="mx-auto w-full max-w-[360px] sm:max-w-none"><ReelCard src={media(r.v)} poster={media(r.p)} caption={r.caption} date={r.date} /></div>
           ))}
         </div>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="mt-10 inline-block text-primary underline-offset-4 hover:underline">
