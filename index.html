@@ -44,11 +44,12 @@
           <a href="#promos">Promoções</a>
           <a href="#precos">Preços</a>
           <a href="#horarios">Horários</a>
+          <a href="#agendar">Agendar</a>
           <a href="#equipe">Equipe</a>
           <a href="#videos">Vídeos</a>
           <a href="#contato">Contato</a>
         </div>
-        <a href="https://wa.me/5545988355865?text=Ol%C3%A1%2C%20quero%20reservar%20um%20hor%C3%A1rio" target="_blank" rel="noopener" class="btn-outline">Reservar</a>
+        <a href="#agendar" class="btn-outline">Reservar</a>
         <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
       </nav>
     </div>
@@ -64,7 +65,7 @@
         <p class="eyebrow">Barbearia · Foz do Iguaçu</p>
         <h1>Mega John <span class="gold">Barber Shop</span></h1>
         <p class="tagline">Excelência em cuidados masculinos. Seu visual, nossa prioridade.</p>
-        <a class="btn" href="https://wa.me/5545988355865?text=Ol%C3%A1%2C%20quero%20reservar%20um%20hor%C3%A1rio" target="_blank" rel="noopener">Agendar horário</a>
+        <a class="btn" href="#agendar">Agendar horário</a>
         <a class="link" href="#precos">Ver serviços e preços</a>
       </div>
     </div>
@@ -81,7 +82,7 @@
   </section>
 
   <!-- ===== Números ===== -->
-  <section class="stats">
+  <section class="stats" style="--bg-img: url(img/interior.jpg)">
     <div class="wrap stats-grid">
       <div class="reveal"><strong><span data-count="3000">0</span>+</strong><span>cortes realizados</span></div>
       <div class="reveal"><strong><span data-count="4.9" data-decimals="1">0</span> ★</strong><span>avaliação no Google</span></div>
@@ -127,19 +128,24 @@
       <div>
         <p class="eyebrow">Serviços</p>
         <h2 class="title">Preços</h2>
-        <ul class="list reveal">
-          <li><div><strong>Corte masculino</strong><span>Tesoura ou máquina, com finalização</span></div><em>R$ 45</em></li>
-          <li><div><strong>Degradê / Fade</strong><span>Disfarçado na navalha</span></div><em>R$ 50</em></li>
-          <li><div><strong>Barba</strong><span>Desenho, toalha quente e navalha</span></div><em>R$ 35</em></li>
-          <li><div><strong>Corte + barba</strong><span>O combo completo</span></div><em>R$ 70</em></li>
-          <li><div><strong>Pezinho</strong><span>Acabamento entre um corte e outro</span></div><em>R$ 15</em></li>
-          <li><div><strong>Sobrancelha</strong><span>Alinhamento na navalha</span></div><em>R$ 15</em></li>
+        <p class="hint">Toque nos serviços para montar seu combo 👇</p>
+        <ul class="list calc reveal">
+          <li><button type="button" class="svc" data-id="corte" data-name="Corte masculino" data-price="45" data-kind="cut" aria-pressed="false"><span class="check"></span><div><strong>Corte masculino</strong><span>Tesoura ou máquina, com finalização</span></div><em>R$ 45</em></button></li>
+          <li><button type="button" class="svc" data-id="degrade" data-name="Degradê / Fade" data-price="50" data-kind="cut" aria-pressed="false"><span class="check"></span><div><strong>Degradê / Fade</strong><span>Disfarçado na navalha</span></div><em>R$ 50</em></button></li>
+          <li><button type="button" class="svc" data-id="barba" data-name="Barba" data-price="35" data-kind="barba" aria-pressed="false"><span class="check"></span><div><strong>Barba</strong><span>Desenho, toalha quente e navalha</span></div><em>R$ 35</em></button></li>
+          <li><button type="button" class="svc" data-id="pezinho" data-name="Pezinho" data-price="15" data-kind="" aria-pressed="false"><span class="check"></span><div><strong>Pezinho</strong><span>Acabamento entre um corte e outro</span></div><em>R$ 15</em></button></li>
+          <li><button type="button" class="svc" data-id="sobrancelha" data-name="Sobrancelha" data-price="15" data-kind="sobr" aria-pressed="false"><span class="check"></span><div><strong>Sobrancelha</strong><span>Alinhamento na navalha</span></div><em>R$ 15</em></button></li>
         </ul>
-        <a class="btn" href="https://wa.me/5545988355865?text=Ol%C3%A1%2C%20quero%20reservar%20um%20hor%C3%A1rio" target="_blank" rel="noopener">Agendar horário</a>
+        <div class="total" aria-live="polite">
+          <div><span class="total-label">Total</span><strong id="total">R$ 0</strong><small id="saving"></small></div>
+          <a class="btn" href="#agendar">Agendar</a>
+        </div>
+        <p class="note">Corte + barba sai por R$ 10 a menos. Com sobrancelha junto, R$ 15 a menos.</p>
       </div>
       <div id="horarios">
         <p class="eyebrow">Atendimento</p>
         <h2 class="title">Horários</h2>
+        <p class="status" id="status"><span class="dot"></span><span id="status-text">Verificando…</span></p>
         <ul class="list reveal">
           <li><strong>Segunda a sexta</strong><span class="time">9h às 19h</span></li>
           <li><strong>Sábado</strong><span class="time">8h às 17h</span></li>
@@ -151,6 +157,59 @@
           <p>Veja as avaliações de quem já passou pela Mega John.</p>
           <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Mega%20John%20Barber%20Shop%20Foz%20do%20Igua%C3%A7u" target="_blank" rel="noopener">Ver avaliações no Google</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Agendar ===== -->
+  <section id="agendar" class="section section-card">
+    <div class="wrap book">
+      <p class="eyebrow">Agendamento</p>
+      <h2 class="title">Monte sua reserva</h2>
+      <p class="sub">Escolha tudo aqui e enviamos a mensagem pronta no WhatsApp.</p>
+
+      <div class="step reveal">
+        <h3><span>1</span> Serviços</h3>
+        <p id="book-services" class="picked">Nenhum serviço escolhido. <a href="#precos">Escolher na tabela de preços</a></p>
+      </div>
+      <div class="step reveal">
+        <h3><span>2</span> Barbeiro</h3>
+        <div class="chips" id="book-barber">
+          <button type="button" class="chip" data-v="Marcos">Marcos</button>
+          <button type="button" class="chip" data-v="Qualquer barbeiro">Qualquer um</button>
+        </div>
+      </div>
+      <div class="step reveal">
+        <h3><span>3</span> Dia</h3>
+        <div class="chips" id="book-day"></div>
+      </div>
+      <div class="step reveal">
+        <h3><span>4</span> Horário</h3>
+        <div class="chips" id="book-time"><p class="picked">Escolha um dia primeiro.</p></div>
+      </div>
+      <div class="step reveal">
+        <h3><span>5</span> Seu nome</h3>
+        <input id="book-name" type="text" placeholder="Como podemos te chamar?" autocomplete="given-name">
+      </div>
+      <a id="book-send" class="btn btn-wide disabled" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <p class="note" id="book-missing">Falta escolher: barbeiro, dia e horário.</p>
+    </div>
+  </section>
+
+  <!-- ===== Antes e depois ===== -->
+  <section class="section">
+    <div class="wrap ba-wrap">
+      <div>
+        <p class="eyebrow">Transformação</p>
+        <h2 class="title">Antes e depois</h2>
+        <p class="sub">Arraste a barra para ver a diferença.</p>
+      </div>
+      <div class="ba reveal" id="ba">
+        <img src="img/depois.jpg" alt="Depois do corte">
+        <div class="ba-before"><img src="img/antes.jpg" alt="Antes do corte"></div>
+        <span class="ba-label ba-l">Antes</span><span class="ba-label ba-r">Depois</span>
+        <div class="ba-handle"><span>⟷</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
       </div>
     </div>
   </section>
@@ -342,6 +401,9 @@
   </section>
 
   <footer class="footer">© Mega John Barber Shop · Foz do Iguaçu</footer>
+
+  <!-- Barra fixa do celular -->
+  <a class="sticky-cta" href="#agendar">Agendar horário</a>
 
   <!-- Botão flutuante do WhatsApp -->
   <a class="wa-float" href="https://wa.me/5545988355865?text=Ol%C3%A1%2C%20quero%20reservar%20um%20hor%C3%A1rio" target="_blank" rel="noopener" aria-label="Reservar horário pelo WhatsApp">
