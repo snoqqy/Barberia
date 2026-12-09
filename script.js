@@ -69,3 +69,36 @@ document.querySelectorAll(".nav-links a").forEach((a) =>
     menuBtn.setAttribute("aria-expanded", "false");
   })
 );
+
+// Elementos aparecem ao rolar a página
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    revealObs.unobserve(e.target);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".reveal").forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 80}ms`;
+  revealObs.observe(el);
+});
+
+// Números que sobem ao aparecer
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    countObs.unobserve(e.target);
+    const el = e.target;
+    const end = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.decimals || "0", 10);
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min((now - start) / 1600, 1);
+      const v = end * (1 - Math.pow(1 - t, 3));
+      el.textContent = dec ? v.toFixed(dec).replace(".", ",") : Math.round(v).toLocaleString("pt-BR");
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll("[data-count]").forEach((el) => countObs.observe(el));

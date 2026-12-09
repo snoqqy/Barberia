@@ -211,3 +211,47 @@ body.intro-on { overflow: hidden; }
 @keyframes line { to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } body.intro-on { overflow: auto; } }
 .intro-on .logo-hero, .intro-on .hero-text { animation-play-state: paused; }
+
+/* ===== Aparecer ao rolar ===== */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ===== Números ===== */
+.stats { border-bottom: 1px solid var(--border); }
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); text-align: center; }
+@media (min-width: 900px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+.stats-grid > div { padding: 36px 12px; }
+.stats strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 9vw, 3.6rem); color: var(--gold); line-height: 1; }
+.stats-grid > div > span { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .15em; }
+
+/* ===== Pagamento ===== */
+.pay { border-bottom: 1px solid var(--border); }
+.pay-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; padding-top: 28px; padding-bottom: 28px; text-align: center; }
+.pay ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.pay li { border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; font-size: .9rem; }
+
+/* ===== Equipe ===== */
+.team-grid { display: grid; gap: 20px; margin-top: 44px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.member { position: relative; background: var(--card); border: 1px solid var(--border); padding: 32px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.avatar { width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; font-family: var(--display); font-size: 3.4rem; color: var(--gold); background: radial-gradient(circle at 30% 30%, #2a241d, #0d0b09); }
+.member h3 { font-family: var(--display); font-weight: 400; font-size: 2rem; letter-spacing: .03em; margin-top: 18px; }
+.member p { color: var(--muted); margin: 4px 0 22px; }
+.tag { position: absolute; top: 12px; right: 12px; font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); border: 1px dashed var(--border); padding: 2px 8px; border-radius: 10px; }
+
+/* ===== Depoimentos ===== */
+.review-grid { display: grid; gap: 20px; margin-top: 44px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.review { position: relative; background: var(--bg); border: 1px solid var(--border); padding: 28px; }
+.stars { color: var(--gold); letter-spacing: .15em; }
+.review p { font-family: var(--serif); font-style: italic; font-size: 1.15rem; margin: 14px 0; }
+.review cite { color: var(--muted); font-style: normal; font-size: .85rem; }
+
+/* ===== Perguntas frequentes ===== */
+.faq { max-width: 760px; }
+.faq-list { margin-top: 36px; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font-family: var(--display); font-size: 1.5rem; letter-spacing: .03em; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--gold); transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding: 0 0 20px; }
